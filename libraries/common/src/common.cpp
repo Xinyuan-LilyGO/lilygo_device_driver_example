@@ -9,8 +9,8 @@
 
 namespace {
 
-esp_err_t SetWifiCoprocessorResetLevel(void*, bool level) {
-  return common::SetWifiCoprocessorPowerEnabled(level) ? ESP_OK : ESP_FAIL;
+esp_err_t WifiCoprocessorResetCallback(void*, bool level) {
+  return common::SetWifiCoprocessorResetLevel(level) ? ESP_OK : ESP_FAIL;
 }
 
 }  // namespace
@@ -21,7 +21,7 @@ namespace common {
 bool RegisterWifiCoprocessorResetCallback() {
 #if defined(CONFIG_ESP_HOSTED_SDIO_HOST_INTERFACE)
   return esp_hosted_sdio_set_reset_callback(
-             SetWifiCoprocessorResetLevel, nullptr) == ESP_TRANSPORT_OK;
+             WifiCoprocessorResetCallback, nullptr) == ESP_TRANSPORT_OK;
 #else
   return false;
 #endif

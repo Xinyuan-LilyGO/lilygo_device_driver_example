@@ -69,16 +69,29 @@ inline bool Init() {
 #endif
 
 /**
+ * @brief 设置当前板卡 Wi-Fi 协处理器的复位（EN）引脚电平
+ * @param level true 释放复位（拉高使能），false 保持复位（拉低关闭）
+ * @return 设置成功返回 true，否则返回 false
+ */
+inline bool SetWifiCoprocessorResetLevel(bool level) {
+#if defined(CONFIG_LILYGO_DEVICE_DRIVER_T_DISPLAY_P4) && \
+    !defined(CONFIG_LILYGO_DEVICE_DRIVER_DEVICE_VERSION_V2)
+  return GetDriver().SetEsp32c6ResetLevel(level);
+#else
+  return GetDriver().SetEsp32c5ResetLevel(level);
+#endif
+}
+
+/**
  * @brief 设置当前板卡 Wi-Fi 协处理器的电源使能状态
  * @param enabled true 开启协处理器，false 关闭协处理器
  * @return 设置成功返回 true，否则返回 false
  */
 inline bool SetWifiCoprocessorPowerEnabled(bool enabled) {
-#if defined(CONFIG_LILYGO_DEVICE_DRIVER_T_DISPLAY_P4) && \
-    !defined(CONFIG_LILYGO_DEVICE_DRIVER_DEVICE_VERSION_V2)
-  return GetDriver().SetEsp32c6PowerEnabled(enabled);
-#else
+#if defined(CONFIG_LILYGO_DEVICE_DRIVER_T_GLASSES_P4)
   return GetDriver().SetEsp32c5PowerEnabled(enabled);
+#else
+  return SetWifiCoprocessorResetLevel(enabled);
 #endif
 }
 

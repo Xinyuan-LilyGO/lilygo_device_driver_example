@@ -491,7 +491,7 @@ extern "C" void app_main() {
         "Minimal device driver initialization completed with errors; "
         "continuing example\n");
   }
-  if (!driver.SetEsp32c6PowerEnabled(true)) {
+  if (!driver.SetEsp32c6ResetLevel(true)) {
     printf("%s power initialization failed\n", kCoprocessorName);
     return;
   }
