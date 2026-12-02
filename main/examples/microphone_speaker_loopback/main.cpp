@@ -19,11 +19,11 @@ extern "C" void app_main() {
 #if defined(CONFIG_LILYGO_DEVICE_DRIVER_T_DISPLAY_P4) && \
     !defined(CONFIG_LILYGO_DEVICE_DRIVER_DEVICE_VERSION_V2)
   RunEs8311MicrophoneSpeakerLoopback();
-#elif defined(CONFIG_LILYGO_DEVICE_DRIVER_T_DISPLAY_P4_AIR) || \
-    (defined(CONFIG_LILYGO_DEVICE_DRIVER_T_DISPLAY_P4) &&      \
-        defined(CONFIG_LILYGO_DEVICE_DRIVER_DEVICE_VERSION_V2))
+#elif defined(CONFIG_LILYGO_DEVICE_DRIVER_T_DISPLAY_P4_AIR)
   RunEs8390MicrophoneSpeakerLoopback();
-#elif defined(CONFIG_LILYGO_DEVICE_DRIVER_T_GLASSES_P4)
+#elif defined(CONFIG_LILYGO_DEVICE_DRIVER_T_GLASSES_P4) || \
+    (defined(CONFIG_LILYGO_DEVICE_DRIVER_T_DISPLAY_P4) && \
+        defined(CONFIG_LILYGO_DEVICE_DRIVER_DEVICE_VERSION_V2))
   RunEs8389MicrophoneSpeakerLoopback();
 #endif
 }

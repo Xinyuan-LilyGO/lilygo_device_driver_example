@@ -11,9 +11,7 @@
 #include "freertos/task.h"
 #include "microphone_speaker_loopback.h"
 
-#if defined(CONFIG_LILYGO_DEVICE_DRIVER_T_DISPLAY_P4_AIR) || \
-    (defined(CONFIG_LILYGO_DEVICE_DRIVER_T_DISPLAY_P4) &&    \
-        defined(CONFIG_LILYGO_DEVICE_DRIVER_DEVICE_VERSION_V2))
+#if defined(CONFIG_LILYGO_DEVICE_DRIVER_T_DISPLAY_P4_AIR)
 
 namespace {
 

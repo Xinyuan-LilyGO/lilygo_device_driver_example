@@ -11,7 +11,9 @@
 #include "freertos/task.h"
 #include "microphone_speaker_loopback.h"
 
-#if defined(CONFIG_LILYGO_DEVICE_DRIVER_T_GLASSES_P4)
+#if defined(CONFIG_LILYGO_DEVICE_DRIVER_T_GLASSES_P4) || \
+    (defined(CONFIG_LILYGO_DEVICE_DRIVER_T_DISPLAY_P4) && \
+        defined(CONFIG_LILYGO_DEVICE_DRIVER_DEVICE_VERSION_V2))
 
 namespace {
 
@@ -39,17 +41,21 @@ void RunEs8389MicrophoneSpeakerLoopback() {
   esp_codec_dev_handle_t output_codec_dev = driver.es8389_output_codec_dev();
   auto buffer = std::make_unique<int16_t[]>(kAudioBufferSampleCount);
 
+#if defined(CONFIG_LILYGO_DEVICE_DRIVER_T_GLASSES_P4)
   if (!driver.SetAudioPowerEnabled(true)) {
     printf("ES8389 audio power enable failed\n");
     return;
   }
   vTaskDelay(pdMS_TO_TICKS(10));
+#endif
 
   if (!driver.SetEs8389OperatingMode(OperatingMode::kActive)) {
     printf("ES8389 active operating mode setup failed\n");
     esp_codec_dev_close(input_codec_dev);
     esp_codec_dev_close(output_codec_dev);
+#if defined(CONFIG_LILYGO_DEVICE_DRIVER_T_GLASSES_P4)
     driver.SetAudioPowerEnabled(false);
+#endif
     return;
   }
 
@@ -59,7 +65,9 @@ void RunEs8389MicrophoneSpeakerLoopback() {
     printf("ES8389 output volume setup failed (error code: %#X)\n",
         volume_result);
     driver.SetEs8389OperatingMode(OperatingMode::kSleep);
+#if defined(CONFIG_LILYGO_DEVICE_DRIVER_T_GLASSES_P4)
     driver.SetAudioPowerEnabled(false);
+#endif
     return;
   }
 
@@ -87,7 +95,9 @@ void RunEs8389MicrophoneSpeakerLoopback() {
   }
 
   driver.SetEs8389OperatingMode(OperatingMode::kSleep);
+#if defined(CONFIG_LILYGO_DEVICE_DRIVER_T_GLASSES_P4)
   driver.SetAudioPowerEnabled(false);
+#endif
 }
 
 #endif
